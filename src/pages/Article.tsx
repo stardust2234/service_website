@@ -88,6 +88,11 @@ const Article = () => {
               This article provides general information only and isn't accounting, tax or financial advice. Your circumstances may differ, so seek appropriate professional advice where needed.
             </p>
           )}
+          {article.slug === "virtual-assistant-cost-uk" && (
+            <p className="mt-6 text-sm italic text-muted-foreground">
+              Prices in this article are indicative UK market estimates for 2026, not Propel Up quotations. Actual rates, package terms and applicable taxes vary by provider.
+            </p>
+          )}
         </article>
       </main>
       <Footer />

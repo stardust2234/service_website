@@ -43,7 +43,8 @@ function slugFromPath(path: string) {
     .split("/")
     .pop()!
     .replace(/\.md$/, "")
-    .replace(/^\d+\./, "");
+    .replace(/^\d+\./, "")
+    .toLowerCase();
 }
 
 export const articles: Article[] = Object.entries(articleFiles)

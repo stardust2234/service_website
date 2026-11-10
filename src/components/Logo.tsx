@@ -36,28 +36,17 @@ const Logo = ({ showText = true, size = "md", className }: LogoProps) => {
           rx="6"
           fill="hsl(var(--primary))"
         />
-        
-        {/* Prompt caret + cursor group */}
-        <g className="transition-transform duration-200 ease-out">
-          {/* Prompt caret */}
-          <path
-            d="M10 11L15 16L10 21"
-            stroke="hsl(var(--primary-foreground))"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="group-hover/logo:translate-x-0.5 transition-transform duration-200"
-          />
-          
-          {/* Cursor line */}
-          <path
-            d="M19 11V21"
-            stroke="hsl(var(--primary-foreground))"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            className="opacity-90 group-hover/logo:animate-cursor-blink"
-          />
-        </g>
+        <text
+          x="16"
+          y="22"
+          textAnchor="middle"
+          fill="hsl(var(--primary-foreground))"
+          fontSize="18"
+          fontWeight="800"
+          fontFamily="Arial, sans-serif"
+        >
+          P
+        </text>
       </svg>
 
       {/* Wordmark - clean, upright, confident */}
