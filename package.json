@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "generate:content": "node scripts/generate-content-index.mjs",
+    "build": "npm run generate:content && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "test": "vitest run --config vitest.config.ts",

@@ -41,7 +41,7 @@ const Article = () => {
     <div className="min-h-screen bg-background">
       <PageMetadata
         title={`${article.title} | Propel Up`}
-        description={article.title}
+        description={article.description}
         path={`/articles/${article.slug}`}
         type="article"
         publishedTime={article.publishedDate}
@@ -73,24 +73,9 @@ const Article = () => {
               </Link>
             </div>
           </div>
-          {article.slug === "diy-bookkeeping" && (
+          {article.disclaimer && (
             <p className="mt-6 text-sm italic text-muted-foreground">
-              This article provides general information for UK sole traders and is not tax, accounting or financial advice. Record-keeping requirements depend on your circumstances, accounting method and applicable tax rules. Check current HMRC guidance or speak to a qualified professional when needed.
-            </p>
-          )}
-          {article.slug === "how-to-chase-unpaid-invoice" && (
-            <p className="mt-6 text-sm italic text-muted-foreground">
-              This article provides general information for UK businesses and isn't legal or financial advice. If you're dealing with a disputed debt or considering formal recovery action, seek appropriate professional advice.
-            </p>
-          )}
-          {article.slug === "bookkeeper-vs-accountant" && (
-            <p className="mt-6 text-sm italic text-muted-foreground">
-              This article provides general information only and isn't accounting, tax or financial advice. Your circumstances may differ, so seek appropriate professional advice where needed.
-            </p>
-          )}
-          {article.slug === "virtual-assistant-cost-uk" && (
-            <p className="mt-6 text-sm italic text-muted-foreground">
-              Prices in this article are indicative UK market estimates for 2026, not Propel Up quotations. Actual rates, package terms and applicable taxes vary by provider.
+              {article.disclaimer}
             </p>
           )}
         </article>

@@ -9,6 +9,7 @@ import AdminCalculator from "@/components/AdminCalculator";
 import LegalPage from "@/pages/LegalPage";
 import Article from "@/pages/Article";
 import { legalDocuments } from "@/config/legal";
+import { articles } from "@/config/articles";
 
 describe("application navigation", () => {
   it("navigates from the article index to an article detail route", async () => {
@@ -86,6 +87,15 @@ describe("admin calculator", () => {
 });
 
 describe("content rendering", () => {
+  it("exposes published article metadata from Markdown frontmatter", () => {
+    expect(articles.find((article) => article.slug === "how-to-chase-unpaid-invoices")).toMatchObject({
+      description: expect.stringContaining("Chasing an unpaid invoice"),
+      category: "Invoicing & Bookkeeping",
+      publishedDate: "2026-10-19",
+      disclaimer: expect.stringContaining("isn't legal or financial advice"),
+    });
+  });
+
   it("renders a legal Markdown document with site content", () => {
     render(
       <MemoryRouter>

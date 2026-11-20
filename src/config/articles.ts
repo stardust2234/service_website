@@ -1,13 +1,18 @@
+import { parseFrontmatter } from "./frontmatter.mjs";
+
 type ArticleFrontmatter = {
   number: string;
   title: string;
-  published: string;
+  description: string;
+  slug: string;
+  published: boolean;
   publishedDate?: string;
   updatedDate?: string;
+  category: string;
+  disclaimer?: string;
 };
 
 export type Article = ArticleFrontmatter & {
-  slug: string;
   content: string;
 };
 
@@ -17,50 +22,63 @@ const articleFiles = import.meta.glob("../content/*.md", {
   import: "default",
 }) as Record<string, string>;
 
-function parseFrontmatter(source: string): { data: Partial<ArticleFrontmatter>; content: string } {
-  const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
+function normalizeArticleDate(value: string | undefined, field: string) {
+  if (!value) return undefined;
 
-  if (!match) {
-    return { data: {}, content: source };
+  const trimmedValue = value.trim();
+  const isoMatch = trimmedValue.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const displayMatch = trimmedValue.match(/^(\d{2})-(\d{2})-(\d{4})$/);
+  const isoDate = isoMatch
+    ? trimmedValue
+    : displayMatch
+      ? `${displayMatch[3]}-${displayMatch[2]}-${displayMatch[1]}`
+      : undefined;
+
+  if (!isoDate) {
+    throw new Error(`Invalid ${field}: expected DD-MM-YYYY or YYYY-MM-DD, received ${value}`);
   }
 
-  const data = Object.fromEntries(
-    match[1]
-      .split("\n")
-      .map((line) => line.match(/^([\w-]+):\s*(.*)$/))
-      .filter((entry): entry is RegExpMatchArray => entry !== null)
-      .map(([, key, value]) => [key, value.replace(/^['"]|['"]$/g, "").trim()]),
-  );
+  const parsedDate = new Date(`${isoDate}T00:00:00Z`);
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== isoDate
+  ) {
+    throw new Error(`Invalid ${field}: received ${value}`);
+  }
 
-  return {
-    data,
-    content: source.slice(match[0].length).trim(),
-  };
-}
-
-function slugFromPath(path: string) {
-  return path
-    .split("/")
-    .pop()!
-    .replace(/\.md$/, "")
-    .replace(/^\d+\./, "")
-    .toLowerCase();
+  return isoDate;
 }
 
 export const articles: Article[] = Object.entries(articleFiles)
-  .map(([path, source]) => {
-    const { data, content } = parseFrontmatter(source);
+  .map(([, source]) => {
+    const { data, content } = parseFrontmatter(source) as {
+      data: Partial<ArticleFrontmatter>;
+      content: string;
+    };
+    const publishedDate = normalizeArticleDate(data.publishedDate, "publishedDate");
+    const updatedDate = normalizeArticleDate(data.updatedDate, "updatedDate");
 
-    // Draft/placeholder files are not included until they have metadata.
-    if (!data.number || !data.title || data.published !== "true") return null;
+    // Draft/placeholder files are not included until all required metadata exists.
+    if (
+      !data.number ||
+      !data.title ||
+      !data.description ||
+      !data.slug ||
+      !publishedDate ||
+      !data.category ||
+      data.published !== true
+    ) return null;
 
     const article: Article = {
       number: data.number,
       title: data.title,
+      description: data.description,
+      slug: data.slug,
       published: data.published,
-      slug: slugFromPath(path),
-      publishedDate: data.publishedDate || undefined,
-      updatedDate: data.updatedDate || undefined,
+      publishedDate,
+      updatedDate,
+      category: data.category,
+      disclaimer: data.disclaimer || undefined,
       content,
     };
 

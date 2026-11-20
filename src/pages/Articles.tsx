@@ -34,6 +34,7 @@ const Articles = () => (
             {articles.map((article) => (
               <article key={article.slug} className="group flex min-h-72 flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
                 <span className="text-sm font-medium text-primary">{article.number}</span>
+                <span className="mt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">{article.category}</span>
                 <h2 className="mt-12 text-xl font-semibold leading-snug text-foreground">{article.title}</h2>
                 {(article.publishedDate || article.updatedDate) && (
                   <p className="mt-4 text-xs text-muted-foreground">
