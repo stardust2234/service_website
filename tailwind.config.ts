@@ -115,7 +115,7 @@ export default {
   		},
 		fontFamily: {
 			sans: [
-				'Funnel Sans',
+				'Inter Variable',
 				'ui-sans-serif',
 				'system-ui',
 				'-apple-system',
@@ -123,7 +123,7 @@ export default {
 				'sans-serif'
 			],
 			lora: [
-				'Lora',
+				'Playfair Display Variable',
 				'Georgia',
 				'serif'
 			]
