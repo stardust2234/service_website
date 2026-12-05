@@ -24,20 +24,20 @@
 - [Home](https://propelup.co.uk/): overview of Propel Up and its services.
 - [Tools](https://propelup.co.uk/tools): an admin calculator for estimating time spent on recurring tasks.
 - [Articles](https://propelup.co.uk/articles): practical guidance about business administration, bookkeeping, delegation, and virtual assistance.
+- [Career](https://propelup.co.uk/career): opportunities to work with Propel Up.
 
 ## Articles
 
-- [Drowning in business admin? 12 tasks you don't need to do yourself](https://propelup.co.uk/articles/drowning-in-business-admin)
-- [Bookkeeper vs accountant: which do you actually need?](https://propelup.co.uk/articles/bookkeeper-vs-accountant)
-- [How to chase an unpaid invoice without making it awkward](https://propelup.co.uk/articles/chase-an-unpaid-invoice)
-- [Do I need a virtual assistant? 8 signs it's time](https://propelup.co.uk/articles/do-i-need-a-virtual-assistant)
-- [DIY bookkeeping: what a sole trader actually needs to keep track of](https://propelup.co.uk/articles/diy-bookkeeping)
-- [How much does a virtual assistant cost in the UK?](https://propelup.co.uk/articles/virtual-assistant-cost-uk)
-- [What should you delegate first?](https://propelup.co.uk/articles/what-should-you-delegate-first)
-- [How to organise your business receipts without the paperwork nightmare](https://propelup.co.uk/articles/organise-business-receipts)
+- [Drowning in business admin? 12 tasks you don't need to do yourself](https://propelup.co.uk/articles/business-admin-tasks-to-delegate): Spending too much time on business admin? Discover 12 everyday tasks you can delegate to free up time and focus on running your business. Category: Businss Admin.
+- [Bookkeeper vs accountant: which do you actually need?](https://propelup.co.uk/articles/bookkeeper-vs-accountant): Bookkeeper or accountant? Learn the key differences, what each does and which type of financial support your UK small business might need. Category: Bookkeeping.
+- [How to chase an unpaid invoice without making it awkward](https://propelup.co.uk/articles/how-to-chase-unpaid-invoices): Chasing an unpaid invoice? Learn when to follow up, what to say and how to send a polite payment reminders without awkward conversations. Category: Invoicing & Bookkeeping.
+- [Do I Need a Virtual Assistant? 8 Signs It's Time](https://propelup.co.uk/articles/do-i-need-a-virtual-assistant): Wondering if you need a virtual assistant? Discover 8 signs it's time to delegate business admin and find out what support could help. Category: Virtual Support.
+- [DIY bookkeeping: what a sole trader actually needs to keep track of](https://propelup.co.uk/articles/diy-bookkeeping-sole-traders): Doing your own bookkeeping? Learn what UK sole traders need to record, how to organise receipts and expenses, and how to keep your books up to date. Category: Bookkeeping.
+- [How much does a virtual assistant cost](https://propelup.co.uk/articles/virtual-assistant-cost-uk): How much does a virtual assistant cost in the UK? Compare hourly rates, monthly packages and what affects the price of hiring a VA. Category: Virtual Support.
+- [What Should You Delegate First? A Small Business Guide](https://propelup.co.uk/articles/what-to-delegate-first): Not sure what to delegate? Discover which business tasks to hand over first, what to keep and how to free up time without losing control. Category: Business Admin.
 
 ## Policies
 
-- [Privacy policy](https://propelup.co.uk/privacy)
-- [Cookie policy](https://propelup.co.uk/cookies)
+- [Privacy policy](https://propelup.co.uk/privacy-policy)
+- [Cookie policy](https://propelup.co.uk/cookie-policy)
 - [Terms and conditions](https://propelup.co.uk/terms)

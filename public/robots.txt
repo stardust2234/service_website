@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://propelup.co.uk/sitemap.xml
