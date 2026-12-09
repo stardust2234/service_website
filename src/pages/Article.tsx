@@ -1,10 +1,8 @@
 import { Link, useParams } from "react-router-dom";
-import { marked } from "marked";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { BookingButton } from "@/components/BookingButton";
-import PageMetadata from "@/components/PageMetadata";
 import { articles } from "@/config/articles";
+import { renderMarkdown } from "@/lib/markdown";
+import SiteLayout from "@/components/SiteLayout";
 
 const relatedArticleSlugs: Record<string, string[]> = {
   "business-admin-tasks-to-delegate": ["what-to-delegate-first", "how-to-organise-business-receipts", "how-to-chase-unpaid-invoices"],
@@ -36,15 +34,12 @@ const Article = () => {
 
   if (!article) {
     return (
-      <div className="min-h-screen bg-background">
-        <PageMetadata title="Article not found | Propel Up" description="The requested article could not be found." path={`/articles/${slug ?? ""}`} robots="noindex,follow" />
-        <Navbar />
+      <SiteLayout title="Article not found | Propel Up" description="The requested article could not be found." path={`/articles/${slug ?? ""}`} robots="noindex,follow">
         <main className="container mx-auto px-4 py-32 text-center">
           <h1 className="text-4xl font-bold text-foreground">Article not found</h1>
           <Link className="mt-8 inline-flex text-primary hover:underline" to="/articles">Back to articles</Link>
         </main>
-        <Footer />
-      </div>
+      </SiteLayout>
     );
   }
 
@@ -52,17 +47,15 @@ const Article = () => {
     .map((relatedSlug) => articles.find((item) => item.slug === relatedSlug))
     .filter((relatedArticle): relatedArticle is typeof article => Boolean(relatedArticle));
 
-  return (
-    <div className="min-h-screen bg-background">
-      <PageMetadata
-        title={`${article.title} | Propel Up`}
-        description={article.description}
-        path={`/articles/${article.slug}`}
-        type="article"
-        publishedTime={article.publishedDate}
-        modifiedTime={article.updatedDate}
-      />
-      <Navbar />
+    return (
+      <SiteLayout
+      title={`${article.title} | Propel Up`}
+      description={article.description}
+      path={`/articles/${article.slug}`}
+      type="article"
+      publishedTime={article.publishedDate}
+      modifiedTime={article.updatedDate}
+    >
       <main className="pt-28 pb-24">
         <article className="container mx-auto max-w-4xl px-4 md:px-6">
           <Link className="text-sm text-muted-foreground transition-colors hover:text-foreground" to="/articles">
@@ -78,7 +71,7 @@ const Article = () => {
               </div>
             )}
           </header>
-           <div className="article-content" dangerouslySetInnerHTML={{ __html: marked.parse(article.content) }} />
+          <div className="article-content" dangerouslySetInnerHTML={{ __html: renderMarkdown(article.content) }} />
           <div className="mt-16 border-t border-border pt-8">
             <p className="mb-5 text-muted-foreground">Need a hand with the admin behind your business?</p>
             <div className="flex flex-wrap items-center gap-4">
@@ -86,7 +79,7 @@ const Article = () => {
               <Link className="text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline" to="/tools">
                 Try the Admin calculator <span className="ml-1" aria-hidden="true"></span>
               </Link>
-               {article.disclaimer && (
+              {article.disclaimer && (
             <p className="mt-6 text-sm italic text-muted-foreground">
               {article.disclaimer}
             </p>
@@ -117,8 +110,7 @@ const Article = () => {
           )}
         </article>
       </main>
-      <Footer />
-    </div>
+    </SiteLayout>
   );
 };
 

@@ -17,6 +17,10 @@ pnpm-debug.log*
 # Production build output
 dist/
 
+# Generated SEO output
+/public/sitemap.xml
+/public/llms.txt
+
 # Legacy Vue source retained outside the active React app
 /srcr/
 

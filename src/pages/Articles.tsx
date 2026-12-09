@@ -1,8 +1,6 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Link } from "react-router-dom";
 import { articles } from "@/config/articles";
-import PageMetadata from "@/components/PageMetadata";
+import SiteLayout from "@/components/SiteLayout";
 
 const formatArticleDate = (date?: string) => {
   if (!date) return null;
@@ -18,9 +16,7 @@ const formatArticleDate = (date?: string) => {
 };
 
 const Articles = () => (
-  <div className="min-h-screen bg-background">
-    <PageMetadata title="Articles | Propel Up" description="Practical guidance about business administration, bookkeeping and delegation for busy business owners." path="/articles" />
-    <Navbar />
+  <SiteLayout title="Articles | Propel Up" description="Practical guidance about business administration, bookkeeping and delegation for busy business owners." path="/articles">
     <main className="pt-32 pb-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
@@ -52,8 +48,7 @@ const Articles = () => (
         </div>
       </div>
     </main>
-    <Footer />
-  </div>
+  </SiteLayout>
 );
 
 export default Articles;

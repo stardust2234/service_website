@@ -1,9 +1,7 @@
-import { marked } from "marked";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { siteConfig } from "@/config/data";
 import { legalDocuments, type LegalDocument } from "@/config/legal";
-import PageMetadata from "@/components/PageMetadata";
+import SiteLayout from "@/components/SiteLayout";
+import { renderMarkdown } from "@/lib/markdown";
 
 interface LegalPageProps {
   documentKey: keyof typeof legalDocuments;
@@ -17,19 +15,12 @@ const placeholders: Record<string, string> = {
   location: siteConfig.location,
 };
 
-function renderContent(content: string) {
-  const resolved = content.replace(/\{\{(\w+)\}\}/g, (_, key: string) => placeholders[key] ?? `{{${key}}}`);
-  return marked.parse(resolved);
-}
-
 const LegalPage = ({ documentKey }: LegalPageProps) => {
   const document: LegalDocument = legalDocuments[documentKey];
   const path = `/${documentKey === "cookies" ? "cookie-policy" : documentKey === "privacy" ? "privacy-policy" : "terms"}`;
 
   return (
-  <div className="min-h-screen bg-background">
-    <PageMetadata title={`${document.title} | Propel Up`} description={`Read the Propel Up ${document.title.toLowerCase()} and learn how it applies to this website and its services.`} path={path} />
-    <Navbar />
+  <SiteLayout title={`${document.title} | Propel Up`} description={`Read the Propel Up ${document.title.toLowerCase()} and learn how it applies to this website and its services.`} path={path}>
     <main className="pt-32 pb-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
@@ -41,13 +32,12 @@ const LegalPage = ({ documentKey }: LegalPageProps) => {
           </header>
           <div
             className="article-content legal-content mx-auto max-w-3xl"
-            dangerouslySetInnerHTML={{ __html: renderContent(document.content) }}
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(document.content, placeholders) }}
           />
         </div>
       </div>
     </main>
-    <Footer />
-  </div>
+  </SiteLayout>
   );
 };
 

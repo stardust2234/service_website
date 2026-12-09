@@ -1,12 +1,8 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import AdminCalculator from "@/components/AdminCalculator";
-import PageMetadata from "@/components/PageMetadata";
+import SiteLayout from "@/components/SiteLayout";
 
 const Tools = () => (
-  <div className="min-h-screen bg-background">
-    <PageMetadata title="Tools | Propel Up" description="Use the Propel Up admin calculator to estimate time spent on recurring business support tasks." path="/tools" />
-    <Navbar />
+  <SiteLayout title="Tools | Propel Up" description="Use the Propel Up admin calculator to estimate time spent on recurring business support tasks." path="/tools">
     <main className="pt-32 pb-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
@@ -23,8 +19,7 @@ const Tools = () => (
         </div>
       </div>
     </main>
-    <Footer />
-  </div>
+  </SiteLayout>
 );
 
 export default Tools;
