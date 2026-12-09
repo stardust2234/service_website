@@ -1,5 +1,4 @@
 import { BookingButton } from "@/components/BookingButton";
-import HeroLightRays from "./HeroLightRays";
 import { useScrollParallax } from "@/hooks/use-parallax";
 
 const HeroSection = () => {
@@ -8,10 +7,6 @@ const HeroSection = () => {
 
   return (
     <section className="relative flex flex-col md:min-h-screen">
-      {/* Light rays background - rendered first, behind everything */}
-      <HeroLightRays />
-      
-
       {/* Hero Content */}
       <div className="container mx-auto px-4 md:px-6 py-28 relative z-10 flex-1 flex items-center">
         <div className="max-w-4xl mx-auto text-center">

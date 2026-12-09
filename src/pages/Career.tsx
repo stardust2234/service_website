@@ -1,12 +1,8 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { siteConfig } from "@/config/data";
-import PageMetadata from "@/components/PageMetadata";
+import SiteLayout from "@/components/SiteLayout";
 
 const Career = () => (
-  <div className="min-h-screen bg-background">
-    <PageMetadata title="Careers | Propel Up" description="Work with Propel Up to make business administration lighter for busy small businesses." path="/career" />
-    <Navbar />
+  <SiteLayout title="Careers | Propel Up" description="Work with Propel Up to make business administration lighter for busy small businesses." path="/career">
     <main className="pt-32 pb-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
@@ -44,8 +40,7 @@ const Career = () => (
         </div>
       </div>
     </main>
-    <Footer />
-  </div>
+  </SiteLayout>
 );
 
 export default Career;

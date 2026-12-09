@@ -1,5 +1,14 @@
 const frontmatterPattern = /^---\s*\n([\s\S]*?)\n---\s*\n?/;
 
+export const articleRequiredFields = [
+  "number",
+  "title",
+  "description",
+  "slug",
+  "publishedDate",
+  "category",
+];
+
 export function parseFrontmatter(source, fileName = "Markdown document") {
   const match = source.match(frontmatterPattern);
 
@@ -25,4 +34,8 @@ export function parseFrontmatter(source, fileName = "Markdown document") {
     data,
     content: source.slice(match[0].length).trim(),
   };
+}
+
+export function missingFields(data, requiredFields) {
+  return requiredFields.filter((field) => !data[field]);
 }

@@ -1,3 +1,5 @@
+import { missingFields, parseFrontmatter } from "./frontmatter.mjs";
+
 export type LegalDocument = {
   title: string;
   lastUpdated: string;
@@ -11,23 +13,18 @@ const legalFiles = import.meta.glob("../content/legal/*.md", {
 }) as Record<string, string>;
 
 function parseDocument(source: string): LegalDocument {
-  const match = source.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
-  const metadata = Object.fromEntries(
-    (match?.[1] ?? "")
-      .split("\n")
-      .map((line) => line.match(/^([\w-]+):\s*(.*)$/))
-      .filter((entry): entry is RegExpMatchArray => entry !== null)
-      .map(([, key, value]) => [key, value.replace(/^['"]|['"]$/g, "").trim()]),
-  ) as Partial<LegalDocument>;
+  const { data, content } = parseFrontmatter(source);
+  const metadata = data as Partial<LegalDocument>;
+  const missing = missingFields(metadata, ["title", "lastUpdated"]);
 
-  if (!metadata.title || !metadata.lastUpdated || !match) {
+  if (missing.length > 0) {
     throw new Error("Legal Markdown is missing title or lastUpdated frontmatter");
   }
 
   return {
     title: metadata.title,
     lastUpdated: metadata.lastUpdated,
-    content: source.slice(match[0].length).trim(),
+    content,
   };
 }
 
