@@ -1,4 +1,8 @@
-import { parseFrontmatter } from "./frontmatter.mjs";
+import {
+  articleRequiredFields,
+  missingFields,
+  parseFrontmatter,
+} from "./frontmatter.mjs";
 
 type ArticleFrontmatter = {
   number: string;
@@ -59,15 +63,15 @@ export const articles: Article[] = Object.entries(articleFiles)
     const updatedDate = normalizeArticleDate(data.updatedDate, "updatedDate");
 
     // Draft/placeholder files are not included until all required metadata exists.
-    if (
-      !data.number ||
-      !data.title ||
-      !data.description ||
-      !data.slug ||
-      !publishedDate ||
-      !data.category ||
-      data.published !== true
-    ) return null;
+    if (data.published !== true) return null;
+
+    const missing = missingFields(
+      { ...data, publishedDate },
+      articleRequiredFields,
+    );
+    if (missing.length > 0) {
+      throw new Error(`Published article is missing metadata: ${missing.join(", ")}`);
+    }
 
     const article: Article = {
       number: data.number,

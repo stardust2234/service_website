@@ -1,6 +1,10 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { parseFrontmatter } from "../src/config/frontmatter.mjs";
+import {
+  articleRequiredFields,
+  missingFields,
+  parseFrontmatter,
+} from "../src/config/frontmatter.mjs";
 
 const root = process.cwd();
 const contentDirectory = path.join(root, "src/content");
@@ -33,8 +37,7 @@ for (const fileName of articleFiles) {
 
   if (metadata.published !== true) continue;
 
-  const required = ["number", "title", "description", "slug", "publishedDate", "category"];
-  const missing = required.filter((field) => !metadata[field]);
+  const missing = missingFields(metadata, articleRequiredFields);
   if (missing.length > 0) {
     throw new Error(`${fileName} is missing published metadata: ${missing.join(", ")}`);
   }

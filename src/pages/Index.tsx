@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import PricingSection from "@/components/PricingSection";
@@ -9,7 +8,7 @@ import FAQsSection from "@/components/FAQsSection";
 import FinalCTASection from "@/components/FinalCTASection";
 import Footer from "@/components/Footer";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import PageMetadata from "@/components/PageMetadata";
+import SiteLayout from "@/components/SiteLayout";
 
 const Index = () => {
   const location = useLocation();
@@ -35,9 +34,16 @@ const Index = () => {
     }
   }, [location.hash]);
   return (
-    <div className="min-h-screen bg-background">
-      <PageMetadata title="Propel Up | Business support that keeps you moving" description="Flexible admin, customer support, invoicing and bookkeeping for busy small businesses." path="/" />
-      <Navbar />
+    <SiteLayout
+      title="Propel Up | Business support that keeps you moving"
+      description="Flexible admin, customer support, invoicing and bookkeeping for busy small businesses."
+      path="/"
+      footer={
+        <ScrollReveal delay={100}>
+          <Footer />
+        </ScrollReveal>
+      }
+    >
       <main>
         <HeroSection />
         <ScrollReveal>
@@ -56,10 +62,7 @@ const Index = () => {
           <FinalCTASection />
         </ScrollReveal>
       </main>
-      <ScrollReveal delay={100}>
-        <Footer />
-      </ScrollReveal>
-    </div>
+    </SiteLayout>
   );
 };
 
